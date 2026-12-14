@@ -76,6 +76,7 @@ object BackupConfig {
     val ignoreKeys = arrayOf(
         readConfigKey,
         PreferKey.themeMode,
+        PreferKey.themeSchedule,
         themeConfigKey,
         coverConfigKey,
         PreferKey.bookshelfLayout,
@@ -90,6 +91,7 @@ object BackupConfig {
     val ignoreTitle = arrayOf(
         appCtx.getString(R.string.read_config),
         appCtx.getString(R.string.theme_mode),
+        appCtx.getString(R.string.theme_schedule),
         appCtx.getString(R.string.theme_config),
         appCtx.getString(R.string.cover_config),
         appCtx.getString(R.string.bookshelf_layout),
@@ -141,6 +143,7 @@ object BackupConfig {
     )
 
     private val themePrefKeys = arrayOf(
+        PreferKey.themeSchedule,
         PreferKey.cPrimary,
         PreferKey.cAccent,
         PreferKey.cBackground,

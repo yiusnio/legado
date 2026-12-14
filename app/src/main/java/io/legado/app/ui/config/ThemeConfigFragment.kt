@@ -23,6 +23,7 @@ import io.legado.app.databinding.DialogImageBlurringBinding
 import io.legado.app.help.LauncherIconHelp
 import io.legado.app.help.config.AppConfig
 import io.legado.app.help.config.ThemeConfig
+import io.legado.app.help.config.ThemeSchedule
 import io.legado.app.help.http.addHeaders
 import io.legado.app.help.http.newCallResponse
 import io.legado.app.help.http.okHttpClient
@@ -94,6 +95,8 @@ class ThemeConfigFragment : PreferenceFragment(),
         upPreferenceSummary(PreferKey.bgImageN, getPrefString(PreferKey.bgImageN))
         upPreferenceSummary(PreferKey.barElevation, AppConfig.elevation.toString())
         upPreferenceSummary(PreferKey.fontScale)
+        findPreference<Preference>("themeSchedule")?.summary =
+            ThemeSchedule.summary(requireContext())
         findPreference<ColorPreference>(PreferKey.cBackground)?.let {
             it.onSaveColor = { color ->
                 if (!ColorUtils.isColorLight(color)) {
@@ -255,6 +258,11 @@ class ThemeConfigFragment : PreferenceFragment(),
             PreferKey.bgImage -> selectBgAction(false)
             PreferKey.bgImageN -> selectBgAction(true)
             "themeList" -> ThemeListDialog().show(childFragmentManager, "themeList")
+            "themeSchedule" -> ThemeScheduleDialog(requireContext()) {
+                findPreference<Preference>("themeSchedule")?.summary =
+                    ThemeSchedule.summary(requireContext())
+                ThemeConfig.applyDayNight(requireContext())
+            }.show()
             PreferKey.bottomBarSkin -> startActivity<BottomBarSkinActivity>()
             "saveDayTheme",
             "saveNightTheme" -> alertSaveTheme(key)

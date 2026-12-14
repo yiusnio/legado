@@ -53,7 +53,10 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
     var editTheme = appCtx.getPrefInt(PreferKey.editTheme, 0)
     var editThemeDark = appCtx.getPrefInt(PreferKey.editThemeDark, 0)
     var editTemeAuto = appCtx.getPrefBoolean(PreferKey.editTemeAuto)
-    var isEInkMode = appCtx.getPrefString(PreferKey.themeMode) == "3"
+    val isEInkMode: Boolean
+        get() = effectiveThemeMode == "3"
+    val effectiveThemeMode: String
+        get() = ThemeSchedule.effectiveThemeMode()
     var clickActionTL = appCtx.getPrefInt(PreferKey.clickActionTL, 2)
     var clickActionTC = appCtx.getPrefInt(PreferKey.clickActionTC, 2)
     var clickActionTR = appCtx.getPrefInt(PreferKey.clickActionTR, 1)
@@ -98,7 +101,9 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
                 // Each preference mutation invalidates resources, including A -> B -> A
                 // before queued preference callbacks observe the final value.
                 themeMode = appCtx.getPrefString(PreferKey.themeMode, "0")
-                isEInkMode = themeMode == "3"
+                if (themeMode != ThemeScheduleRules.SCHEDULE_MODE) {
+                    ThemeSchedule.clearManualOverride()
+                }
                 ResourceThemeGeneration.changed()
             }
 
@@ -194,7 +199,7 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
         }
 
     var isNightTheme: Boolean
-        get() = when (themeMode) {
+        get() = when (effectiveThemeMode) {
             "1" -> false
             "2" -> true
             "3" -> false
@@ -202,7 +207,9 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
         }
         set(value) {
             if (isNightTheme != value) {
-                if (value) {
+                if (themeMode == ThemeScheduleRules.SCHEDULE_MODE) {
+                    ThemeSchedule.setManualThemeMode(if (value) "2" else "1")
+                } else if (value) {
                     appCtx.putPrefString(PreferKey.themeMode, "2")
                 } else {
                     appCtx.putPrefString(PreferKey.themeMode, "1")

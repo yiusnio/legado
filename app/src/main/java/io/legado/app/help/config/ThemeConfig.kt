@@ -70,6 +70,7 @@ object ThemeConfig {
     fun applyDayNight(context: Context, recreateAllActivities: Boolean = false) {
         applyTheme(context)
         initNightMode()
+        ThemeSchedule.recordApplied()
         BookCover.upDefaultCover()
         if (recreateAllActivities) {
             LifecycleHelp.recreateActivities()
@@ -81,6 +82,7 @@ object ThemeConfig {
     fun applyDayNightInit(context: Context) {
         applyTheme(context)
         initNightMode()
+        ThemeSchedule.recordApplied()
     }
 
     private fun initNightMode() {
@@ -297,6 +299,9 @@ object ThemeConfig {
                 context.putPrefInt(PreferKey.bgImageBlurring, backgroundBlur)
             }
             AppConfig.isNightTheme = isNightTheme
+            if (AppConfig.themeMode == ThemeScheduleRules.SCHEDULE_MODE) {
+                ThemeSchedule.setManualThemeMode(if (isNightTheme) "2" else "1")
+            }
             applyDayNight(context)
         } catch (e: Exception) {
             AppLog.put("设置主题出错\n$e", e, true)

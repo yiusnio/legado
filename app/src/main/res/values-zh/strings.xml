@@ -656,6 +656,16 @@
     <string name="theme">主题</string>
     <string name="theme_mode">主题模式</string>
     <string name="theme_mode_desc">选择主题模式</string>
+    <string name="theme_mode_schedule">按时间段切换</string>
+    <string name="theme_schedule">定时主题</string>
+    <string name="theme_schedule_summary">设置每天重复的主题时段；时段内手动更改后保持到时段结束，时段间隙跟随系统。</string>
+    <string name="theme_schedule_empty">尚未添加时间段</string>
+    <string name="theme_schedule_count">已设置 %1$d 个每日时段</string>
+    <string name="theme_schedule_add">添加时间段</string>
+    <string name="theme_schedule_period">时间段</string>
+    <string name="theme_schedule_choose_theme">选择主题</string>
+    <string name="theme_schedule_period_summary">%1$s–%2$s · %3$s</string>
+    <string name="theme_schedule_invalid">时间段无效或与已有时段重叠</string>
     <string name="join_qq_group">加入 QQ 群</string>
     <string name="bg_image_per">获取背景图片需存储权限</string>
     <string name="input_book_source_url">输入书源网址</string>

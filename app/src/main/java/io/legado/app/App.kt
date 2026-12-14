@@ -5,6 +5,7 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.ApplicationInfo
 import android.content.res.Configuration
@@ -15,6 +16,7 @@ import com.jeremyliao.liveeventbus.logger.DefaultLogger
 import com.script.rhino.ReadOnlyJavaObject
 import com.script.rhino.RhinoScriptEngine
 import com.script.rhino.RhinoWrapFactory
+import androidx.core.content.ContextCompat
 import io.legado.app.base.AppContextWrapper
 import io.legado.app.constant.AppLog
 import io.legado.app.constant.AppConst.channelIdDownload
@@ -42,6 +44,8 @@ import io.legado.app.help.book.BookHelp
 import io.legado.app.help.book.ResourceThemeGeneration
 import io.legado.app.help.config.AppConfig
 import io.legado.app.help.config.ReadBookConfig
+import io.legado.app.help.config.ThemeSchedule
+import io.legado.app.receiver.ThemeScheduleReceiver
 import io.legado.app.help.config.ThemeConfig.applyDayNight
 import io.legado.app.help.config.ThemeConfig.applyDayNightInit
 import io.legado.app.help.coroutine.Coroutine
@@ -71,6 +75,7 @@ import java.util.logging.Level
 class App : Application() {
 
     private lateinit var oldConfig: Configuration
+    private val themeScheduleReceiver = ThemeScheduleReceiver()
 
     override fun onCreate() {
         super.onCreate()
@@ -81,10 +86,17 @@ class App : Application() {
         oldConfig = Configuration(resources.configuration)
         ResourceThemeGeneration.observeSystemNight(
             oldConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES,
-            AppConfig.themeMode !in listOf("1", "2", "3"),
+            AppConfig.effectiveThemeMode == "0",
         )
         WallpaperTheme.syncWithPreferences(this)
         applyDayNightInit(this)
+        ContextCompat.registerReceiver(
+            this,
+            themeScheduleReceiver,
+            themeScheduleReceiver.filter,
+            ContextCompat.RECEIVER_EXPORTED,
+        )
+        ThemeSchedule.refresh(this)
         registerActivityLifecycleCallbacks(LifecycleHelp)
         defaultSharedPreferences.registerOnSharedPreferenceChangeListener(AppConfig)
         initRhino()
@@ -151,7 +163,7 @@ class App : Application() {
         if ((diff and ActivityInfo.CONFIG_UI_MODE) != 0) {
             ResourceThemeGeneration.observeSystemNight(
                 newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES,
-                AppConfig.themeMode !in listOf("1", "2", "3"),
+                AppConfig.effectiveThemeMode == "0",
             )
             applyDayNight(this)
         }

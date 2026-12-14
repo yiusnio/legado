@@ -658,6 +658,16 @@
     <string name="theme">Theme</string>
     <string name="theme_mode">Theme mode</string>
     <string name="theme_mode_desc">Select a theme you want</string>
+    <string name="theme_mode_schedule">Time schedule</string>
+    <string name="theme_schedule">Scheduled themes</string>
+    <string name="theme_schedule_summary">Set daily time ranges. Manual changes last until the current range ends; gaps follow the system.</string>
+    <string name="theme_schedule_empty">No time ranges configured</string>
+    <string name="theme_schedule_count">%1$d daily time range(s)</string>
+    <string name="theme_schedule_add">Add time range</string>
+    <string name="theme_schedule_period">Time range</string>
+    <string name="theme_schedule_choose_theme">Choose theme</string>
+    <string name="theme_schedule_period_summary">%1$s–%2$s · %3$s</string>
+    <string name="theme_schedule_invalid">Invalid range or overlaps another range</string>
     <string name="join_qq_group">Join QQ group</string>
     <string name="bg_image_per">Set the background image requires storage permission</string>
     <string name="input_book_source_url">Input book source address</string>

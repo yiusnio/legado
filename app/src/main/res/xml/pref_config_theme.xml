@@ -60,6 +60,14 @@
         app:iconSpaceReserved="false" />
 
     <io.legado.app.lib.prefs.Preference
+        android:key="themeSchedule"
+        android:summary="@string/theme_schedule_summary"
+        android:title="@string/theme_schedule"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false"
+        app:iconSpaceReserved="false" />
+
+    <io.legado.app.lib.prefs.Preference
         android:key="bottomBarSkin"
         android:summary="@string/bottom_bar_skin_summary"
         android:title="@string/bottom_bar_skin"

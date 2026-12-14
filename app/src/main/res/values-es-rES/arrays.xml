@@ -38,6 +38,7 @@
 		<item>Tema Claro</item>
 		<item>Tema Oscuro</item>
 		<item>Tema E-Ink</item>
+		<item>Por horario</item>
 	</string-array>
 
 	<string-array name="NavBarColors">
